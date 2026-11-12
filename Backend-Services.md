@@ -31,7 +31,7 @@ This function is triggered by a Firebase Authentication user deletion event. It 
 Its exact cleanup or account-deletion behavior should be confirmed by reviewing the source code.
 
 
-**Database Security**. Describe database security rules and how/where they are set.
+**Database Security**. Describe database security rules and how/where they are set. (Not Created Yet).
 
 **Metrics/Analytics**:
 GarageLink uses Google Analytics for Firebase to monitor user activity and measure application engagement.
