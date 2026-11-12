@@ -1,5 +1,3 @@
-Purpose: Detail the configuration and usage of various services integrated into the app.
-
 **Authentication**: 
 GarageLink uses Firebase Authentication, integrated through FlutterFlow, to manage user registration, login, and authenticated sessions.
 The application supports email/password authentication and Google Sign-In. Users can create accounts with their email addresses or sign in using their Google accounts.
@@ -9,7 +7,29 @@ Firebase Authentication also maintains user sessions so returning users do not h
 Apple Sign-In configuration has also been explored, but its deployment status is not available yet.
 
 
-Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code documentation, and deployment
+Cloud Functions:
+GarageLink uses Firebase Cloud Functions to execute backend operations without requiring a dedicated application server. The project currently has six deployed Cloud Functions.
+
+HTTP-Triggered Functions
+
+1. searchLocalPickupParts
+This function is associated with searching for automotive parts available for local pickup. It uses an HTTP request trigger and is deployed as a second-generation Firebase Cloud Function.
+
+2. searchAutomotiveParts
+This function is associated with searching for automotive parts. It is triggered by HTTP requests and runs as a second-generation Cloud Function.
+
+3. searchPartImages
+This function is associated with retrieving images for automotive parts. It uses an HTTP request trigger and runs as a second-generation Cloud Function.
+
+5. searchAllParts
+This function is associated with searching for automotive parts across available sources. It uses an HTTP request trigger and runs as a second-generation Cloud Function.
+
+Authentication-Triggered Function
+
+6. onUserDeleted
+This function is triggered by a Firebase Authentication user deletion event. It is deployed as a first-generation Firebase Cloud Function.
+Its exact cleanup or account-deletion behavior should be confirmed by reviewing the source code.
+
 
 Database Security. Describe database security rules and how/where they are set.
 
