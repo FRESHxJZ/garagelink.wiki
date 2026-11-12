@@ -7,7 +7,7 @@ Firebase Authentication also maintains user sessions so returning users do not h
 Apple Sign-In configuration has also been explored, but its deployment status is not available yet.
 
 
-Cloud Functions:
+**Cloud Functions**:
 GarageLink uses Firebase Cloud Functions to execute backend operations without requiring a dedicated application server. The project currently has six deployed Cloud Functions.
 
 HTTP-Triggered Functions
@@ -31,11 +31,30 @@ This function is triggered by a Firebase Authentication user deletion event. It 
 Its exact cleanup or account-deletion behavior should be confirmed by reviewing the source code.
 
 
-Database Security. Describe database security rules and how/where they are set.
+**Database Security**. Describe database security rules and how/where they are set.
 
-Metrics/Analytics.  Describe how all metrics are collected, referring to specific services on the backend (e.g. Firebase Analytics).
+**Metrics/Analytics**:
+GarageLink uses Google Analytics for Firebase to monitor user activity and measure application engagement.
 
-A/B Testing:
+The application has collected events including:
+* screen_view: Tracks when users view application screens.
+* page_view: Tracks page visits.
+* session_start: Records the beginning of user sessions.
+* user_engagement: Measures application engagement.
+* sign_up: Records account creation.
+* home_reached: Tracks users reaching the home page.
+* profile_completed: Records completed profiles.
+* profile_skipped: Records skipped profile setup.
+
+The team also measures retention rate, daily active users, and community tab engagement.
+For the Golden Path search feature, two additional events are planned:
+search_performed: Logs when a user submits a search.
+search_result_clicked: Logs when a user selects a result.
+
+These events can be used to calculate search click-through rate. For an accurate search-level rate, searches and clicks should be associated using a search identifier.
+
+
+**A/B Testing**:
 GarageLink uses Firebase A/B Testing and Firebase Remote Config to test different onboarding experiences.
 
 A/B Test Name: Profile Setup Skip Option
@@ -65,7 +84,7 @@ The team wants to determine whether allowing users to skip profile setup increas
 Firebase Remote Config controls which version of the onboarding experience users receive. Firebase Analytics collects the events used to evaluate the experiment.
 
 
-Remote Configuration:
+**Remote Configuration**:
 GarageLink uses Firebase Remote Config to manage selected application features without requiring a new application release.
 One configured parameter is:
 show_profile_skip
