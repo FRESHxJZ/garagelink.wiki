@@ -1,6 +1,12 @@
 Purpose: Detail the configuration and usage of various services integrated into the app.
 
-Authentication. Configuration and usage of Authentication, including the authentication method(s) used (e.g. email/password, Google, Facebook, etc) any custom rules or integrations
+Authentication: 
+GarageLink uses Firebase Authentication, integrated through FlutterFlow, to manage user registration, login, and authenticated sessions.
+The application supports email/password authentication and Google Sign-In. Users can create accounts with their email addresses or sign in using their Google accounts.
+The account creation process includes password requirements of at least six characters, one uppercase letter, one number, and one special character. These requirements are part of the application's signup validation.
+Firebase Authentication also maintains user sessions so returning users do not have to log in every time they open GarageLink.
+Apple Sign-In configuration has also been explored, but its deployment status not available yet.
+
 
 Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code documentation, and deployment
 
