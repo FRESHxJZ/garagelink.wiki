@@ -6,7 +6,7 @@ The application supports email/password authentication and Google Sign-In. Users
 
 The account creation process includes password requirements of at least six characters, one uppercase letter, one number, and one special character. These requirements are part of the application's signup validation.
 Firebase Authentication also maintains user sessions so returning users do not have to log in every time they open GarageLink.
-Apple Sign-In configuration has also been explored, but its deployment status not available yet.
+Apple Sign-In configuration has also been explored, but its deployment status is not available yet.
 
 
 Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code documentation, and deployment
@@ -16,13 +16,13 @@ Database Security. Describe database security rules and how/where they are set.
 Metrics/Analytics.  Describe how all metrics are collected, referring to specific services on the backend (e.g. Firebase Analytics).
 
 A/B Testing:
-GarageLink uses Firebase A/B Testing and Firebase Remote Config to test different user experiences during onboarding.
+GarageLink uses Firebase A/B Testing and Firebase Remote Config to test different onboarding experiences.
 
 A/B Test Name: Profile Setup Skip Option
 
 Remote Config Parameter: show_profile_skip
 
-Purpose: The experiment tests whether allowing users to skip profile setup improves onboarding completion and reduces the number of users who abandon the registration process.
+Purpose: The experiment tests whether letting users skip profile setup improves onboarding completion and reduces the number of users who abandon registration.
 
 Variant A (Control):
 Users must complete their profile before continuing to the main application.
@@ -52,7 +52,3 @@ show_profile_skip
 Controls the optional profile-skipping behavior during onboarding, according to the configured application logic.
 Remote Config allows the team to test new interface features, change feature visibility, and manage experiments remotely.
 Changes are made in Firebase Console and must be published, fetched, and activated by the application.
-
-
-List and describe any other services you used (e.g. Firebase messaging)
-
