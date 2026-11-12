@@ -1,6 +1,6 @@
 Purpose: Detail the configuration and usage of various services integrated into the app.
 
-Authentication: 
+**Authentication**: 
 GarageLink uses Firebase Authentication, integrated through FlutterFlow, to manage user registration, login, and authenticated sessions.
 The application supports email/password authentication and Google Sign-In. Users can create accounts with their email addresses or sign in using their Google accounts.
 The account creation process includes password requirements of at least six characters, one uppercase letter, one number, and one special character. These requirements are part of the application's signup validation.
@@ -12,9 +12,31 @@ Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code d
 
 Database Security. Describe database security rules and how/where they are set.
 
-Metrics/Analytics.  Describe how all metrics are collected referring to specific services on the backend (e.g. Firebase Analytics).
+Metrics/Analytics.  Describe how all metrics are collected, referring to specific services on the backend (e.g. Firebase Analytics).
 
-A/B Testing. Describe any A/B tests you have set up including what is being tested and the metrics used to evaluate.
+A/B Testing:
+GarageLink uses Firebase A/B Testing and Firebase Remote Config to test different user experiences during onboarding.
+A/B Test Name: Profile Setup Skip Option
+Remote Config Parameter: show_profile_skip
+Purpose: The experiment tests whether allowing users to skip profile setup improves onboarding completion and reduces the number of users who abandon the registration process.
+Variant A (Control):
+Users must complete their profile before continuing to the main application.
+The Skip option is not displayed.
+Variant B (Treatment):
+Users have the option to skip profile setup.
+Users can continue to the main application without completing their profile.
+Metrics Used:
+Onboarding Completion Rate: Measures how many users successfully reach the home page.
+Profile Completion Rate: Measures how many users complete their profiles.
+Profile Skip Rate: Measures how many users choose to skip profile setup.
+Firebase Analytics Events:
+home_reached – Tracks users reaching the home page.
+profile_completed – Tracks completed profiles.
+profile_skipped – Tracks users who skip profile setup.
+Expected Outcome:
+The team wants to determine whether allowing users to skip profile setup increases onboarding completion while evaluating its effect on profile completion rates.
+Firebase Remote Config controls which version of the onboarding experience users receive. Firebase Analytics collects the events used to evaluate the experiment.
+
 
 Remote Configuration. If Remote Configuration is used with your app, then describe the configurations controlled by it and the typical instances in which a component would be updated.
 
