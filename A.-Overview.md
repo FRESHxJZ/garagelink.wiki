@@ -1,21 +1,23 @@
-Project Name: Garage-Link
+## GarageLink
 
-Purpose: Garage-Link is to create an automotive parts marketplace and community that makes it easier for users to find, buy, and sell vehicle parts. The project aims to simplify the process of locating reliable replacement parts while providing a space for automotive enthusiasts, car owners, and mechanics to connect and share information.
+A driver looking for an alternator needs to narrow the search by vehicle before comparing prices. GarageLink brings the part name, year, make and model into the same search. Sellers can describe a part, add photos, set a price and update its availability.
 
-Brief Description: Garage-Link is a mobile and web application designed for people who own, repair, or work on vehicles. Users can search for automotive parts using vehicle details such as make, model, and year. The platform also allows users to list their own parts for sale and interact with other members through a community page.
+### Who uses it
 
-Garage-Link aims to bring the automotive buying, selling, and community experience together in one convenient platform.
+- Drivers and first-time repairers need a starting point for a search.
+- Mechanics and experienced enthusiasts need precise vehicle and part details.
+- Sellers need a way to manage listings as inventory changes.
 
-Main Features: Buy and Sell Marketplace - Allows users to search for available automotive parts, compare listings, and upload their own parts for sale with descriptions, prices, conditions, and photos. Community Page - Provides a space for users to connect with other car owners, mechanics, and automotive enthusiasts, share information, ask questions, discuss automotive topics, and even be able to met up.
-User Accounts - Allows users to create accounts and sign in to access marketplace and community features but most importantly it allows them to show of their build and part used.
+[User research](https://github.com/FRESHxJZ/garagelink/blob/main/docs/UserResearch.md) found that 12 of 23 respondents struggled to get started or identify the correct part. That finding motivates the vehicle filters. Search results alone do not guarantee compatibility.
 
-Technologies Used: Dart - Programming language used for application development. Flutter - Framework used to support cross-platform application development. FlutterFlow - Visual development platform used to design the user interface and build application functionality. Firebase Authentication - Handles user registration and sign-in, including supported authentication providers. Cloud Firestore - Database used to store and manage application data. Firebase Storage - Stores uploaded images and other media associated with part listings. Firebase Cloud Functions - Supports backend operations and server-side functionality. SerpAPI - Used to support searches for automotive parts across relevant online sources.
+### Scope of the FlutterFlow export
 
-Project Goals and Objectives:
+The app uses Flutter, Firebase Authentication, Firestore, Storage and Cloud Functions. The exported screens cover accounts, profiles, search, listing management, conversations and chat. The feedback sheet collects responses for the team.
 
-1. Create an accessible and user-friendly experience across supported platforms.
-2. Make finding automotive replacement parts easier and more efficient.
-3. Give users a convenient platform to buy and sell vehicle parts.
-4. Build an automotive community where users can communicate share knowledge, and set up meet ups.
-5. Allow users to show off the build they have made and the parts used
+The [Golden Path](https://github.com/FRESHxJZ/garagelink/issues/5) extends from login through comparison and purchase. A sold listing records the seller’s status update. Verify payment and order confirmation separately. Community discussions, meetups and vehicle build showcases remain product goals.
 
+### Development priorities
+
+Keep navigation accessible on phones, tablets and browsers. Test search with varied vehicle ages and budgets. Verify the search provider in the deployed backend before assuming the client uses SerpApi directly.
+
+[Architecture](https://github.com/FRESHxJZ/garagelink/wiki/B.-Architecture) · [Screen flows](https://github.com/FRESHxJZ/garagelink/wiki/C.-UX-Flow) · [Personas](https://github.com/FRESHxJZ/garagelink/blob/main/docs/PERSONAS.md)
