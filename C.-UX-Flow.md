@@ -1,3 +1,19 @@
+## Current screen behavior
+
+Use the [exported pages](https://github.com/FRESHxJZ/garagelink/blob/main/lib/index.dart) and [routes](https://github.com/FRESHxJZ/garagelink/blob/main/lib/flutter_flow/nav/nav.dart) to check the design below against the current build.
+
+| Journey | What the export supports |
+| --- | --- |
+| Sign in | Login offers email, Google and Apple. An existing session opens Home. The Forgot Password control logs taps. The reset dialog below is a design target. |
+| Find a part | Home collects vehicle and part filters and submits a search. Verify comparison and checkout separately before marking the purchase journey complete. |
+| Sell a part | Sell creates or edits a listing. Manage Listings lets a seller mark a listing as sold or delete it. |
+| Read conversations | Messages and Chat now have exported screens. Messages listens for conversations and Chat reads messages. The original planned label below describes the earlier design. |
+| Maintain a profile | Profile Setup and Edit Profile update a user record. Sign-out returns the user to authentication. |
+
+## Original design and wireframes
+
+The following sketches preserve the team's design intent, including proposed dialogs, navigation and experiments. Use the table above for implementation status.
+
 # UX Flow
 
 ## Purpose
