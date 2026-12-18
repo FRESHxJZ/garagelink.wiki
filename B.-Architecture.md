@@ -1,14 +1,28 @@
-Purpose: The purpose of this document is to provide a detailed overview of GarageLink's system architecture and explain how the application's frontend and backend components work together. It outlines the structure of the application, its main pages, the technologies and services used, and how information is transferred between the user interface, Firebase, and external services.
+## Application structure
 
-This documentation serves as a technical reference for understanding how GarageLink is designed, developed, and maintained. It also helps developers understand how existing features connect and how future features can be integrated into the application.
+GarageLink uses FlutterFlow-generated Flutter widgets. Firebase supplies authentication, storage, application data and configuration. Parts search also uses an HTTP endpoint.
 
-Architecture Diagram: The following diagram provides a visual representation of GarageLink's system architecture. It shows the application's main pages and how they connect to Firebase services and external automotive parts search providers.
-<img src = "https://github.com/FRESHxJZ/garagelink/blob/main/docs/Images/mermaid-diagram.png">
+![GarageLink architecture diagram](https://github.com/FRESHxJZ/garagelink/raw/main/docs/Images/mermaid-diagram.png)
 
-Frontend Architecture: GarageLink's frontend is developed using FlutterFlow, which uses Flutter and Dart to build the application's user interface and functionality. The frontend allows users to navigate the application, manage their accounts, search for automotive parts, create listings, and interact with other users. The application is organized into the following main pages. Home Page - Serves as the main landing page where users can search for automotive parts and browse relevant results. Sell Page - Allows users to create automotive part listings by entering part information, pricing, quantity, condition, and uploading photos. Profile Page - Displays the user's account information and profile details. Edit Profile Page - Allows users to update their personal information and profile details. Community Page - Provides a space for users to connect, share automotive knowledge, and interact with other members. Messaging Page - Allows users to communicate with other GarageLink members.
+### Startup and routing
 
-Frontend Technologies: FlutterFlow – Visual development platform used to design and build the application. Flutter – Framework used for cross-platform application development. Dart – Programming language used by Flutter. Firebase SDK integrations – Allow the frontend to communicate with Firebase services.
+1. [main.dart](https://github.com/FRESHxJZ/garagelink/blob/main/lib/main.dart) initializes Flutter, path-based web routing and Firebase.
+2. The app restores persisted FFAppState values and initializes Remote Config before mounting MyApp with a Provider.
+3. [GoRouter](https://github.com/FRESHxJZ/garagelink/blob/main/lib/flutter_flow/nav/nav.dart) selects Home for an authenticated session and Login otherwise. Profile setup and profile editing declare authentication requirements. Screen routing and database access are separate controls.
 
-Backend Architecture: GarageLink uses Firebase as its primary backend platform. The backend manages user authentication, application data, uploaded media, and server-side operations. The backend consists of the following components; Firebase Authentication - Handles user registration and login. GarageLink supports email/password, Google Sign-In, and Apple Sign-In. Cloud Firestore - Stores application data, including user profiles, automotive part listings, and other information needed by the application. Firebase Storage - Stores images uploaded by users, including photos associated with automotive part listings and profile pictures. Firebase Cloud Functions - Handles server-side operations and processes requests sent from the frontend. These functions are developed using Node.js. SerpAPI - Supports automotive parts searches by retrieving relevant results from external websites and online marketplaces, including eBay, Facebook Marketplace, and automotive retailers.
+### Data flow
 
-Backend Workflow: A user performs an action within GarageLink, such as searching for a part or creating a listing. The frontend communicates with the appropriate Firebase service or Cloud Function. Firebase processes the request, retrieves or stores the necessary information, and handles uploaded media when applicable. For automotive parts searches, Cloud Functions communicate with SerpAPI to retrieve relevant external search results. The backend returns the appropriate information to the frontend. The frontend displays the results or updated information to the user.
+| Action | Client | Backend |
+| --- | --- | --- |
+| Sign in | Login and the authentication manager | Firebase Authentication |
+| Edit a profile | Profile setup and Edit Profile | Firestore users and uploaded media |
+| Search for parts | Home and SearchAutomotivePartsCall | JSON POST to testSearchAutomotiveParts |
+| Sell a part | Sell and Manage Listings | Firestore partListings and image URLs |
+| Read messages | Messages and Chat | Conversation stream and message query |
+| Submit feedback | NpsSheet | Firestore survey_responses |
+
+### Maintenance
+
+Start with the [page exports](https://github.com/FRESHxJZ/garagelink/blob/main/lib/index.dart). Trace a widget action to its generated model, API request or Firestore record. After a FlutterFlow export, compare route names, field types and endpoint names before testing on a development project.
+
+[Backend services](https://github.com/FRESHxJZ/garagelink/wiki/Backend-Services) · [Database schema](https://github.com/FRESHxJZ/garagelink/wiki/D.-Database-Schema) · [Search contract](https://github.com/FRESHxJZ/garagelink/wiki/F.-API-Documentation)
